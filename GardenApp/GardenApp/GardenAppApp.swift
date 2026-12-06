@@ -12,6 +12,7 @@ struct GardenAppApp: App {
     var body: some Scene {
         WindowGroup {
             VegetableTabBarScreen()
+                .modelContainer(for: [Vegetable.self, MyGardenVegetable.self])
         }
     }
 }

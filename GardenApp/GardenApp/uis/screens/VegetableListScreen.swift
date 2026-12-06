@@ -13,13 +13,16 @@ struct VegetableListScreen: View {
     
     var body: some View {
         List(vegetables){ vegetable in
-            VegetableCellView(vegetable: vegetable)
+            NavigationLink{
+                VegetableDetailScreen(vegetable: vegetable)
+            } label: {
+                VegetableCellView(vegetable: vegetable)
+            }
         }
         .listStyle(.plain)
         .task {
             do {
-                let client = VegetableHTTPClient()
-                vegetables = try await client.fetchVegetables()
+                vegetables = try await PreviewData.loadVegetables()
             } catch {
                 print(error.localizedDescription)
             }
