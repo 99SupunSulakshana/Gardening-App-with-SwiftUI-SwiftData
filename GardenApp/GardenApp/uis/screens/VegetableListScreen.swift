@@ -9,7 +9,7 @@ import SwiftUI
 
 struct VegetableListScreen: View {
     
-    @State var vegetables: [Vegetable] = []
+    let vegetables: [Vegetable]
     
     var body: some View {
         List(vegetables){ vegetable in
@@ -20,21 +20,13 @@ struct VegetableListScreen: View {
             }
         }
         .listStyle(.plain)
-        .task {
-            do {
-                vegetables = try await PreviewData.loadVegetables()
-            } catch {
-                print(error.localizedDescription)
-            }
-            
-        }
         .navigationTitle("Vegetables")
     }
 }
 
 #Preview {
     NavigationStack {
-        VegetableListScreen()
+        VegetableListScreen(vegetables: PreviewData.loadVegetables())
     }
     
 }
