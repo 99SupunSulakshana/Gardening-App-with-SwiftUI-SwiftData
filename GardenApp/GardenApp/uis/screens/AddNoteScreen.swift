@@ -21,6 +21,10 @@ struct AddNoteScreen: View {
     @State private var imageData: Data?
     @State private var isCameraSelected = false
     
+    private func isFormValidate() -> Bool {
+        !noteTitle.isEmptyOrWhiteSpace && !noteBody.isEmptyOrWhiteSpace
+    }
+    
     private func saveNote(){
         let note = Note(title: noteTitle, body: noteBody)
         note.photo = imageData
@@ -72,6 +76,7 @@ struct AddNoteScreen: View {
                     .padding()
             }
         }
+        .navigationTitle("\(myGardenVegetable.vegetable.name) Note")
         .task(id: selectedPhotoItem) {
             if let selectedPhotoItem {
                 do {
@@ -99,7 +104,7 @@ struct AddNoteScreen: View {
             ToolbarItem(placement: .topBarLeading){
                 Button("Save"){
                     saveNote()
-                }
+                }.disabled(!isFormValidate())
             }
             
         }
@@ -109,5 +114,9 @@ struct AddNoteScreen: View {
 #Preview(traits: .sampleData) {
     
     @Previewable @Query var myGardenVegetables: [MyGardenVegetable]
-    AddNoteScreen(myGardenVegetable: myGardenVegetables[0])
+    
+    NavigationStack {
+        AddNoteScreen(myGardenVegetable: myGardenVegetables[0])
+    }
+    
 }

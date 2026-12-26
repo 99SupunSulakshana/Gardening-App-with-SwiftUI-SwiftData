@@ -62,6 +62,14 @@ struct MyGardenCellView: View {
                 HStack {
                     Image(systemName: myGardenVegetable.plantOption.icon)
                         .foregroundStyle(.green)
+                    
+                    if let notes = myGardenVegetable.notes {
+                        if !notes.isEmpty {
+                            Image(systemName: myGardenVegetable.notes != nil ? "list.clipboard": "")
+                                .foregroundStyle(.green)
+                        }
+                    }
+                   
                 }
             }
             
