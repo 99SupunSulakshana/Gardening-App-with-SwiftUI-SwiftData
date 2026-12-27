@@ -76,6 +76,12 @@ struct VegetableDetailScreen: View {
                DetailRow(icon: "exclamationmark.triangle", title: "Bad Companions", value: vegetable.badCompanions)
                DetailRow(icon: "heart.fill", title: "Health Benefits", value: vegetable.healthBenefits.isEmpty ? "N/A" : vegetable.healthBenefits)
                 
+                
+                if let pests = vegetable.pests, pests.count > 0 {
+                    DetailRow(icon: "ladybug", title: "Pests", value: pests.isEmpty ? "N/A":
+                                pests.map{ $0.name }.joined(separator: ", "))
+                }
+                
                 Divider()
                 
                 SectionHeader(title: "Growing Tips")
